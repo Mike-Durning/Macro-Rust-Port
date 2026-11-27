@@ -1,0 +1,63 @@
+[workspace]
+members = ["crates/core", "crates/server", "crates/ui"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[workspace.dependencies]
+macro_core = { path = "crates/core" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.150"
+anyhow = "=1.0.102"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+panic = "abort"
+
+# Keep edit/reload builds separate from portable, optimized builds.
+[profile.dev-server]
+inherits = "dev"
+debug = 0
+incremental = true
+
+[profile.dev-ui]
+inherits = "dev"
+opt-level = 0
+debug = 0
+debug-assertions = false
+incremental = true
+
+# Framework code is cached and optimized once; edited workspace code stays cheap.
+[profile.dev-ui.package."*"]
+opt-level = 1
+
+[[workspace.metadata.leptos]]
+name = "macropad-dev"
+bin-package = "macro-rust-port"
+lib-package = "macro_ui"
+output-name = "macro_ui"
+site-root = "target/development-site"
+site-pkg-dir = "pkg"
+assets-dir = "public"
+site-addr = "127.0.0.1:3401"
+reload-port = 3402
+bin-features = ["development"]
+bin-default-features = false
+lib-features = []
+lib-default-features = false
+bin-profile-dev = "dev-server"
+lib-profile-dev = "dev-ui"
+bin-cargo-args = ["--locked"]
+lib-cargo-args = ["--locked"]
+graceful-shutdown = true
+graceful-shutdown-timeout-secs = 10
+
+

@@ -1,0 +1,8 @@
+/target/
+/app/
+/data/
+/work/
+/Macro-Rust.exe
+/Macro-Rust.pdb
+*.log
+

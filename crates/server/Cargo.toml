@@ -1,0 +1,23 @@
+[package]
+name = "macro-rust-port"
+version.workspace = true
+edition.workspace = true
+
+[features]
+development = []
+
+[dependencies]
+macro_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+axum = "=0.8.9"
+tokio = { version = "=1.52.3", features = ["macros", "rt-multi-thread", "net", "signal", "sync", "time"] }
+tower-http = { version = "=0.6.11", features = ["fs", "set-header"] }
+uuid = { version = "=1.23.2", features = ["v4"] }
+tracing = "=0.1.44"
+tracing-subscriber = "=0.3.23"
+hidapi = { version = "=2.6.7", default-features = false, features = ["windows-native"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading"] }
+windows = { version = "=0.62.2", features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_Common"] }
+
